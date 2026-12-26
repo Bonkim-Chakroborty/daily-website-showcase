@@ -101,4 +101,54 @@ footer{background:#111;color:#DDD6CB;padding:70px 6vw;text-align:center}footer a
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+</script>
+<style>
+.dish{cursor:pointer;transition:transform .25s,box-shadow .25s}.dish:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+#dishModal{position:fixed;inset:0;background:rgba(10,8,6,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:24px}
+#dishModal.open{display:flex}
+.modal-card{background:#fff;border-radius:28px;max-width:520px;width:100%;padding:44px;position:relative;text-align:center;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card .badge{width:76px;height:76px;border-radius:50%;background:#E87532;color:#fff;font-family:'Playfair Display',serif;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.modal-card h3{font-size:34px;margin-bottom:12px}.modal-card p{color:#555;margin-bottom:18px}
+.modal-card .mprice{color:#E87532;font-size:28px;font-weight:800;margin-bottom:26px}
+#modalClose{position:absolute;top:16px;right:20px;background:none;border:none;font-size:30px;cursor:pointer;color:#111}
+.form-msg{display:none;background:#111;color:#fff;border-radius:18px;padding:22px;margin-top:22px;font-weight:600}
+.form-msg.show{display:block}
+</style>
+<div id="dishModal" role="dialog" aria-modal="true"><div class="modal-card">
+<button id="modalClose" aria-label="Close">&times;</button>
+<div class="badge" id="mBadge">E</div><h3 id="mName"></h3><p id="mDesc"></p>
+<div class="mprice" id="mPrice"></div>
+<a class="btn" href="#reserve" id="mReserve">Reserve Your Table</a>
+</div></div>
+<script>
+const modal=document.getElementById('dishModal');
+document.querySelectorAll('.dish').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const name=card.querySelector('h3')?card.querySelector('h3').textContent.trim():'Signature Dish';
+    const desc=card.querySelector('p')?card.querySelector('p').textContent.trim():'';
+    const priceEl=card.querySelector('.price,strong'); 
+    document.getElementById('mName').textContent=name;
+    document.getElementById('mDesc').textContent=desc;
+    document.getElementById('mBadge').textContent=name.charAt(0);
+    document.getElementById('mPrice').textContent=priceEl?priceEl.textContent.trim():'';
+    modal.classList.add('open');
+  });
+});
+function closeModal(){modal.classList.remove('open')}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('mReserve').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.querySelectorAll('form').forEach(form=>{
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    let msg=form.parentElement.querySelector('.form-msg');
+    if(!msg){msg=document.createElement('div');msg.className='form-msg';form.after(msg)}
+    msg.textContent='Thank you! Your request has been received — Ember & Oak will confirm shortly. (Concept demo)';
+    msg.classList.add('show');
+    form.reset();
+  });
+});
+</script>
+</body></html>
