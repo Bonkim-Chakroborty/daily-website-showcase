@@ -87,3 +87,5 @@ footer a:hover{text-decoration:underline}
 .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green);flex-direction:column;padding:14px 22px 22px}
 .links.open{display:flex}.burger{display:block}.lang{margin-left:0}}
 @media(max-width:600px){.grid,.grid2,.checks{grid-template-columns:1fr}.hero{padding:58px 0}section{padding:54px 0}.logo{font-size:18px}}
+
+.site-img{width:100%;max-height:460px;object-fit:cover;border-radius:18px;margin:28px 0;display:block}
