@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bonkim-chakroborty.github.io/daily-website-showcase/blog-website-concept/sitemap.xml
